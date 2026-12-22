@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlashDrop v1.0 — Ultra-Fast Offline File Sharing</title>
+  <meta name="description" content="Share 1 GB in 10–15 seconds over local Wi-Fi or 5 GHz Hotspot with zero mobile data. Android to Android, iPhone & PC (QR + PIN). Made by Md. Amir Rahman." />
+  <style>
+    :root {
+      --bg: #070B14;
+      --bg-grad: radial-gradient(circle at 50% -10%, rgba(14, 165, 233, 0.22), transparent 55%),
+                 radial-gradient(circle at 85% 30%, rgba(34, 197, 94, 0.14), transparent 45%);
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-solid: #0F172A;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #38BDF8;
+      --accent-2: #22C55E;
+      --btn-text: #04101B;
+      --pill-bg: rgba(56, 189, 248, 0.12);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="light"] {
+      --bg: #F4F7FB;
+      --bg-grad: radial-gradient(circle at 50% -10%, rgba(2, 132, 199, 0.14), transparent 55%),
+                 radial-gradient(circle at 85% 30%, rgba(22, 163, 74, 0.10), transparent 45%);
+      --surface: rgba(255, 255, 255, 0.90);
+      --surface-solid: #FFFFFF;
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0F172A;
+      --muted: #475569;
+      --accent: #0284C7;
+      --accent-2: #16A34A;
+      --btn-text: #FFFFFF;
+      --pill-bg: rgba(2, 132, 199, 0.10);
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Sans Bengali", sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0EA5E9, #22C55E);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.35);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .theme-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 42px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 10px var(--accent-2);
+    }
+    h1 {
+      font-size: clamp(2.15rem, 6vw, 3.45rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #38BDF8, #22C55E);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      max-width: 630px;
+      margin: 0 auto 30px;
+      font-size: clamp(1rem, 2.4vw, 1.14rem);
+      color: var(--muted);
+    }
+
+    /* Main Download Button */
+    .cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 17px 34px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #38BDF8 0%, #22C55E 100%);
+      color: #04131E;
+      font-size: 1.12rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.34);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      width: min(100%, 360px);
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(34, 197, 94, 0.42);
+    }
+    .download-btn:active { transform: scale(0.98); }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Stats Grid */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 42px 0 54px;
+    }
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .stat-val.green { color: var(--accent-2); }
+    .stat-lbl {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    section { margin-bottom: 52px; }
+    .sec-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .sec-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+    }
+
+    /* Interactive How-to-Use Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--pill-bg);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 760px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38BDF8, #22C55E);
+      color: #04131E;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+    .step-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .step-card p {
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    /* Install Note Box */
+    .install-box {
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 38%, transparent);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .install-box h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .install-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .install-list li {
+      font-size: 0.94rem;
+      color: var(--muted);
+      padding-left: 24px;
+      position: relative;
+    }
+    .install-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent-2);
+      font-weight: 900;
+    }
+    .install-list strong { color: var(--text); }
+
+    /* Developer Credit Footer */
+    footer {
+      padding: 34px 0 48px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .credit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 20px;
+      max-width: 640px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+    .credit-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: rgba(34, 197, 94, 0.12);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .credit-name {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .credit-dept {
+      font-size: 0.94rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .credit-uni {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 1px solid #22C55E;
+      padding: 13px 20px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 90;
+      max-width: 92vw;
+      text-align: center;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#04131E">
+            <path d="M13 2L4 14h7l-2 8 11-12h-7l2-8z"/>
+          </svg>
+        </span>
+        <span>FlashDrop <span style="color: var(--accent); font-weight: 700;">v1.0</span></span>
+      </a>
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle Dark or Light Mode">
+          <span id="themeIcon">☀️</span>
+          <span id="themeText">Light Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge"><span class="dot"></span> Version 1.0 • 100% Free &amp; Offline LAN</div>
+      <h1>Share <span class="gradient-text">1 GB in 10–15 Sec</span><br />Without Mobile Data.</h1>
+      <p class="subtitle">
+        Ultra-fast local Wi-Fi &amp; 5 GHz Hotspot file sharing for Android, iPhone, and PC.
+        No internet needed, no ads, and built-in Dark &amp; Light Mode.
+      </p>
+
+      <div class="cta-wrap">
+        <a id="downloadBtn" class="download-btn" href="./FlashDrop-v1.0.apk" download="FlashDrop-v1.0.apk">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download FlashDrop v1.0 APK</span>
+        </a>
+        <div class="meta-row">
+          <span>📦 Size: ~301 KB</span>
+          <span>🤖 Android 8.0+</span>
+          <span>🔒 Signed APK</span>
+          <span>⚡ 0 MB Data</span>
+        </div>
+      </div>
+
+      <!-- Speed & Highlights -->
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-val green">60–100+ MB/s</div>
+          <div class="stat-lbl">5 GHz Hotspot Speed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">10–15 sec</div>
+          <div class="stat-lbl">Per 1 GB File</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val green">No App</div>
+          <div class="stat-lbl">For iPhone &amp; PC (QR)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">Dark / Light</div>
+          <div class="stat-lbl">One-Tap Theme UI</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Use -->
+    <section id="how-to-use">
+      <h2 class="sec-title">How to Use FlashDrop</h2>
+      <p class="sec-sub">Android-to-Android অথবা iPhone / PC — দুটোই একদম সহজ।</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" type="button" data-tab="android">Android ↔ Android</button>
+        <button class="tab-btn" type="button" data-tab="webshare">iPhone / PC (QR + PIN)</button>
+      </div>
+
+      <div id="tab-android" class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Same Wi-Fi / Hotspot</h3>
+          <p>দুটো Android ফোন একই Wi-Fi রাউটার বা একটি ফোনের 5 GHz Hotspot-এ কানেক্ট করুন।</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Auto-Detect Nearby Phone</h3>
+          <p>দুটো ফোনে FlashDrop খুললেই পাশের ফোনটি <strong>Android ↔ Android</strong> ট্যাবে অটোমেটিক দেখাবে।</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Tap &amp; Instant Send</h3>
+          <p>পাশের ফোনের নামে ট্যাপ করে ফাইল সিলেক্ট করলেই ফুল LAN স্পিডে ট্রান্সফার শুরু হয়ে যাবে!</p>
+        </div>
+      </div>
+
+      <div id="tab-webshare" class="steps-grid hidden">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Start WebShare</h3>
+          <p>Android ফোনে FlashDrop খুলে <strong>iPhone / PC (QR)</strong> ট্যাবে যান এবং <strong>Start WebShare</strong> চাপুন।</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Scan QR or Open Link</h3>
+          <p>iPhone ক্যামেরা দিয়ে QR স্ক্যান করুন, অথবা PC-র ব্রাউজারে দেওয়া <code>http://192.168...</code> লিংক ওপেন করুন।</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Enter 4-Digit PIN</h3>
+          <p>অ্যাপে দেখানো ৪-ডিজিটের PIN দিলেই কোনো অ্যাপ ছাড়াই ফুল স্পিডে Upload ও Download করতে পারবেন।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install Instructions -->
+    <section>
+      <div class="install-box">
+        <h3>📲 How to Install on Android (30 Seconds)</h3>
+        <ul class="install-list">
+          <li>উপরের <strong>Download FlashDrop v1.0 APK</strong> বাটনে ক্লিক করে ফাইলটি নামিয়ে নিন।</li>
+          <li>ডাউনলোড শেষ হলে ফাইলটিতে ট্যাপ করুন — <strong>"Install unknown apps"</strong> চাইলে <strong>Settings → Allow from this source</strong> অন করে দিন।</li>
+          <li>Play Protect পপ-আপ এলে <strong>More details → Install anyway</strong> চাপলেই ইনস্টল হয়ে যাবে।</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="credit-card">
+        <span class="credit-tag">Made in Bangladesh</span>
+        <div class="credit-name">Made by Md. Amir Rahman</div>
+        <div class="credit-dept">Student of Cyber Security Engineering Department</div>
+        <div class="credit-uni">University of Frontier Technology, Bangladesh</div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast">⚡ Downloading FlashDrop-v1.0.apk... Tap the file after download to install!</div>
+
+  <script>
+    // Dark / Light Mode Toggle
+    const root = document.documentElement;
+    const btn = document.getElementById("themeToggle");
+    const icon = document.getElementById("themeIcon");
+    const text = document.getElementById("themeText");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("flashdrop_site_theme", theme);
+      if (theme === "dark") {
+        icon.textContent = "☀️";
+        text.textContent = "Light Mode";
+      } else {
+        icon.textContent = "🌙";
+        text.textContent = "Dark Mode";
+      }
+    }
+    applyTheme(localStorage.getItem("flashdrop_site_theme") || "dark");
+    btn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // How-to-Use Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabAndroid = document.getElementById("tab-android");
+    const tabWebshare = document.getElementById("tab-webshare");
+    tabBtns.forEach(b => {
+      b.addEventListener("click", () => {
+        tabBtns.forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        const target = b.dataset.tab;
+        tabAndroid.classList.toggle("hidden", target !== "android");
+        tabWebshare.classList.toggle("hidden", target !== "webshare");
+      });
+    });
+
+    // Download feedback toast
+    const dlBtn = document.getElementById("downloadBtn");
+    const toast = document.getElementById("toast");
+    dlBtn.addEventListener("click", () => {
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 4500);
+    });
+  </script>
+</body>
+</html>
